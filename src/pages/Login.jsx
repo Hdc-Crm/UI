@@ -1,10 +1,16 @@
+<<<<<<< HEAD
 /** @format */
 
 import React, { useState } from "react";
+=======
+import React, { useState, useContext } from "react";
+>>>>>>> 3bbe0e069bc4c24ec5aa164fc094083c31c3ca1c
 import { Link, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
+import { AuthContext } from "@/context/AuthContext";
 
 const Login = () => {
+<<<<<<< HEAD
   const navigate = useNavigate();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -42,6 +48,77 @@ const Login = () => {
     } catch (error) {
       console.error("Login error:", error);
       alert("An error occurred during login");
+=======
+  const { login, isAuthenticated } = useContext(AuthContext);
+  const navigate = useNavigate();
+  const [formData, setFormData] = useState({
+    email: "",
+    password: "",
+  });
+  const [errors, setErrors] = useState({});
+  const [loading, setLoading] = useState(false);
+
+  // Redirect if already authenticated
+  if (isAuthenticated) {
+    navigate("/dashboard", { replace: true });
+    return null;
+  }
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+    setErrors((prev) => ({
+      ...prev,
+      [name]: "",
+    }));
+  };
+
+  const validateForm = () => {
+    const newErrors = {};
+    if (!formData.email) {
+      newErrors.email = "Email is required";
+    } else if (!/\S+@\S+\.\S+/.test(formData.email)) {
+      newErrors.email = "Email is invalid";
+    }
+    if (!formData.password) {
+      newErrors.password = "Password is required";
+    } else if (formData.password.length < 6) {
+      newErrors.password = "Password must be at least 6 characters";
+    }
+    return newErrors;
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    const newErrors = validateForm();
+
+    if (Object.keys(newErrors).length > 0) {
+      setErrors(newErrors);
+      return;
+    }
+
+    setLoading(true);
+    try {
+      // Simulated authentication - extract name from email for demo
+      const name = formData.email.split("@")[0];
+      const userData = {
+        email: formData.email,
+        name: name.charAt(0).toUpperCase() + name.slice(1),
+        id: Math.random(),
+      };
+
+      // Call login context function
+      login(userData);
+
+      // Redirect to dashboard
+      navigate("/dashboard", { replace: true });
+    } catch (error) {
+      console.error("Login error:", error);
+      setErrors({ submit: "Login failed. Please try again." });
+>>>>>>> 3bbe0e069bc4c24ec5aa164fc094083c31c3ca1c
     } finally {
       setLoading(false);
     }
@@ -54,6 +131,15 @@ const Login = () => {
         <p className="text-center text-gray-600 mb-6">
           Sign in to your account
         </p>
+<<<<<<< HEAD
+=======
+
+        {errors.submit && (
+          <div className="mb-4 p-3 bg-red-100 border border-red-400 text-red-700 rounded-lg text-sm">
+            {errors.submit}
+          </div>
+        )}
+>>>>>>> 3bbe0e069bc4c24ec5aa164fc094083c31c3ca1c
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
