@@ -55,8 +55,6 @@ export default function Hero() {
       <div className="relative max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center py-20">
         {/* LEFT */}
         <div>
-          
-
           <h1 className="text-5xl md:text-6xl font-bold leading-tight mb-6 py-10">
             Build Better Relationships <br />
             With{" "}
@@ -70,14 +68,13 @@ export default function Hero() {
             powerful and modern CRM solution.
           </p>
 
-          <div className="flex gap-4">
-           <a href="/login"> <button className="px-6 py-3 rounded-xl bg-white text-black font-semibold hover:scale-105 transition">
-              Get Started
-            </button></a>
-
-            <button className="px-6 py-3 rounded-xl border border-white/30 backdrop-blur-md hover:bg-white/10 transition">
-              Live Demo
-            </button>
+          <div className="flex gap-4 px-">
+            <a href="/login">
+              {" "}
+              <button className="px-6 py-3 rounded-xl bg-white text-black font-semibold hover:scale-105 transition">
+                Get Started
+              </button>
+            </a>
           </div>
         </div>
 
